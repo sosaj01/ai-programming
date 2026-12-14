@@ -71,8 +71,8 @@ Validation is best kept separate to test the overall performance of the model on
 
 ## Mission 02 · Invent an Alphabet
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 14, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
 
@@ -81,28 +81,52 @@ Validation is best kept separate to test the overall performance of the model on
 ### Experiment
 
 **What I changed:**
-[Describe changing BLOCK_SIZE to 8, then 64]
+
+BLOCK_SIZE = 8
+![Alt text](<Mission 2 - BLOCK_SIZE 8.png>)
+
+BLOCK_SIZE = 64
+![Alt text](<Mission 2 - BLOCK_SIZE 64.png>)
 
 **What I expected:**
-[What did you think would change?]
+
+I thought that the size of the "window" the model would look at characters with was changing but I wasn't entirely sure what that would look like until I changed the BLOCK_SIZE and decoded the lines. 
 
 **What actually happened:**
-[Paste both decoded rows]
+
+BLOCK_SIZE = 8
+
+Decoded: 
+torch.Size([64, 8])
+'n doom p'
+' doom pe'
+
+
+BLOCK_SIZE = 64
+
+Decoded:
+torch.Size([64, 64])
+'resolution, I defy thee;\nNot willing any longer conference,\nSinc'
+'esolution, I defy thee;\nNot willing any longer conference,\nSince'
 
 **My interpretation:**
-[What changed when context length changed? What stayed the same? Why?]
+
+When context length changed, the size of the window of text also changed. With BLOCK_SIZE being a rather small 8, the model could only ever see 8 characters of context and then be expected to predict the next token based on that. With a larger number like 64, this translates to a larger window, as now, 64 characters are used as context to make predictions. Changing this variable does not change the alphabet I set up, that remains the same. Only the length of the context that the model can use changes.
 
 ### Comprehension Questions
 
 **1. Why do we use character tokens instead of words or subwords in this project?**
-[Your answer]
+
+Neural networks cannot understand words the way humans can and do. Instead, they perform calculations on numbers. Thus, text consisting of words must first be converted into token IDs by a tokenizer. Here, we're using characters instead of words or subwords because it keeps the tokenizer small. 
 
 **2. What does it mean if encode → decode changes the phrase?**
-[Your answer]
+
+This would mean that the tokenizer is not preserving the text so information could be getting lost or scrambled at some point in the conversion process.  
 
 **3. What does BLOCK_SIZE control, and what does BATCH_SIZE control?**
-[Your answer]
 
+BLOCK_SIZE is how long the number of tokens in one input sequence is. In other words, it's the amount of text the model sees at one time when predicting the next character. 
+BATCH_SIZE is the number of examples processed together in one batch. 
 ---
 
 ## Mission 03 · Make It Speak Badly
