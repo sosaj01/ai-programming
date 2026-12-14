@@ -76,7 +76,7 @@ Validation is best kept separate to test the overall performance of the model on
 
 ### Checkpoint Evidence
 
-[Paste the checkpoint output here, or describe your screenshot]
+![Alt text](<Mission 2 Passed.png>)
 
 ### Experiment
 
@@ -90,17 +90,16 @@ BLOCK_SIZE = 64
 
 **What I expected:**
 
-I thought that the size of the "window" the model would look at characters with was changing but I wasn't entirely sure what that would look like until I changed the BLOCK_SIZE and decoded the lines. 
+I thought that the size of the "window" the model would look at characters with was changing but I wasn't entirely sure what that would look like until I changed the BLOCK_SIZE and decoded the lines.
 
 **What actually happened:**
 
 BLOCK_SIZE = 8
 
-Decoded: 
+Decoded:
 torch.Size([64, 8])
 'n doom p'
 ' doom pe'
-
 
 BLOCK_SIZE = 64
 
@@ -117,51 +116,78 @@ When context length changed, the size of the window of text also changed. With B
 
 **1. Why do we use character tokens instead of words or subwords in this project?**
 
-Neural networks cannot understand words the way humans can and do. Instead, they perform calculations on numbers. Thus, text consisting of words must first be converted into token IDs by a tokenizer. Here, we're using characters instead of words or subwords because it keeps the tokenizer small. 
+Neural networks cannot understand words the way humans can and do. Instead, they perform calculations on numbers. Thus, text consisting of words must first be converted into token IDs by a tokenizer. Here, we're using characters instead of words or subwords because it keeps the tokenizer small.
 
 **2. What does it mean if encode → decode changes the phrase?**
 
-This would mean that the tokenizer is not preserving the text so information could be getting lost or scrambled at some point in the conversion process.  
+This would mean that the tokenizer is not preserving the text so information could be getting lost or scrambled at some point in the conversion process.
 
 **3. What does BLOCK_SIZE control, and what does BATCH_SIZE control?**
 
-BLOCK_SIZE is how long the number of tokens in one input sequence is. In other words, it's the amount of text the model sees at one time when predicting the next character. 
-BATCH_SIZE is the number of examples processed together in one batch. 
+BLOCK_SIZE is how long the number of tokens in one input sequence is. In other words, it's the amount of text the model sees at one time when predicting the next character.
+BATCH_SIZE is the number of examples processed together in one batch.
+
 ---
 
 ## Mission 03 · Make It Speak Badly
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 14, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
 
-[Paste the before/after generation output and loss values here]
+Before training output:
+
+![Alt text](<Mission 3 Before Training.png>)
+
+After training output:
+
+![Alt text](<Mission 3 After Training.png>)
+
+Loss values:
+
+![Alt text](<Mission 3 Loss Values.png>)
 
 ### Experiment
 
 **What I changed:**
-[Describe training one model for 20 steps and another for 500]
+
+I performed two separate bigram model trainings and changed only the number of training steps. For each run, I re-created the model with torch.manual_seed(1337) so both started from the same random weights, then trained one for 20 steps (range(20)) and the other for 500 steps (range(500)) using the same optimizer (AdamW, learning rate 1e-2) and the same batch function. After each run, I generated 400 characters from the same prompt ("ROMEO:\n") with torch.manual_seed(42), so the sampling randomness was identical and the only difference was how long each model trained.
 
 **What I expected:**
-[What did you think would differ between the two?]
+
+I expected the 500 step model to perform better than the 20-step model but in different ways. I thought the 20-step model would be flawed and would produce output that was going to be worse than what was actually produced. Conversely, I expected the 500-step model to produce better outputs because it had more training cycles. I did not expect that even though there was noticeable improvement in the model's predictive output, that there would still be much more trianing needed to produce a more realistic response.
 
 **What actually happened:**
-[Paste both generated outputs]
+
+20 step model:
+![Alt text](<Mission 3 - 20 steps.png>)
+
+500 step model:
+![Alt text](<Mission 3 - 500 steps.png>)
 
 **My interpretation:**
-[Be specific about spelling, spacing, punctuation, and letter combinations. "It got better" is not enough.]
+
+The 20-step model's final loss was about 4.5 and its output looked that way: JFbHnkeafXXea;P'PnZ-gF$'uYGUddXRtRSqTEXSP!:xckJXu!BjZKImJXY-j$S3QKpRpOwisCbcIoITP,Sq-gGRpPsAUttu3WGJcoiy;iqKoTM. The 500-step model's loss fell to about 2.6, and its output show change in specific ways: lines began with capitalized names in showing the speaker followed by a colon and a newline (like ROMEO:), spaces appeared at plausible intervals so the text broke into short word-like chunks, and common letter pairs such as th, ar, and ph showed up. It still produced mostly non-words, because a bigram model sees only one character at a time, but its spelling patterns, spacing, and punctuation were much closer to real words.
 
 ### Comprehension Questions
 
 **1. Why build a bigram model first when we know it will be bad?**
-[Your answer]
+
+Building a bigram model first allows us to test that everything is working properly. With it, we can test the training and generation. It's not necessarily used to create good text in this scenario, but the exercise functions as a baseline, helping us see if it works in the first place.
 
 **2. What are logits?**
-[Your answer]
+
+Logits are the model's raw scores for each possible next token. A higher score means that the model thinks that character is mnore likely to come next. These are turned into probabilities to pick the nexct character.
 
 **3. What are the five important actions in the training loop?**
-[Your answer]
+
+The loop has five important actions:
+- Predict
+- Measure loss
+- Clear old gradients
+- Backpropagate
+- Update the parameters
 
 ---
 
