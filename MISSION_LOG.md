@@ -27,9 +27,10 @@ For each mission, you must provide:
 **Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
+
 [Paste the checkpoint output here, or describe your screenshot]
 for fraction in (0.0, 0.5, 0.9):
-
+![Alt text](<Mission 1 - 0.0,0.5,0.9-1.png>)
 
 ### Experiment
 
@@ -64,8 +65,8 @@ for fraction in (0.0, 0.5, 0.9):
 **Checkpoint passed:** [Yes / No]
 
 ### Checkpoint Evidence
-[Paste the checkpoint output here, or describe your screenshot]
 
+[Paste the checkpoint output here, or describe your screenshot]
 
 ### Experiment
 
@@ -100,8 +101,8 @@ for fraction in (0.0, 0.5, 0.9):
 **Checkpoint passed:** [Yes / No]
 
 ### Checkpoint Evidence
-[Paste the before/after generation output and loss values here]
 
+[Paste the before/after generation output and loss values here]
 
 ### Experiment
 
@@ -139,7 +140,6 @@ for fraction in (0.0, 0.5, 0.9):
 
 [Paste the shape output here]
 
-
 ### Experiment
 
 **What I changed:**
@@ -173,8 +173,8 @@ for fraction in (0.0, 0.5, 0.9):
 **Checkpoint passed:** [Yes / No]
 
 ### Checkpoint Evidence
-[Describe your attention map—is it lower triangular? Include screenshot if possible]
 
+[Describe your attention map—is it lower triangular? Include screenshot if possible]
 
 ### Experiment
 
@@ -195,7 +195,7 @@ for fraction in (0.0, 0.5, 0.9):
 **1. What are query, key, and value in one sentence each?**
 [Your answer]
 
-**2. Why do we scale the dot products by head_size ** -0.5?**
+**2. Why do we scale the dot products by head_size ** -0.5?\*\*
 [Your answer]
 
 **3. Why must the mask be applied before softmax?**
@@ -209,8 +209,8 @@ for fraction in (0.0, 0.5, 0.9):
 **Checkpoint passed:** [Yes / No]
 
 ### Checkpoint Evidence
-[Paste the logits shape, loss value, and parameter count here]
 
+[Paste the logits shape, loss value, and parameter count here]
 
 ### Experiment
 
@@ -254,6 +254,7 @@ for fraction in (0.0, 0.5, 0.9):
 - [ ] I can explain why this is a base model, not a chatbot
 
 ### Checkpoint Evidence
+
 [Paste loss values, sample outputs, and temperature comparisons here]
 
 ### Final Experiment
@@ -271,7 +272,6 @@ for fraction in (0.0, 0.5, 0.9):
 
 **3. Trained Transformer:**
 [Paste output]
-
 
 **My comparison:**
 [Compare spelling, punctuation, structure, consistency, and repetition across the three stages. What does this three-stage comparison tell the story of?]
