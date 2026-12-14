@@ -42,6 +42,7 @@ I changed the fractions in the loop that referred to different positions in the 
 Compared to the control example (0.0, 0.5, 0.9), I made slight variations to the beginning, middle, and end positions to observe small differences. In my first experiment, I kept the first position the same and changed the 2nd and 3rd. In this experiement, I expected the first line to stay the same because the position was unchanged and I expected different lines for the second and third lines because of the changed position. Likewise, for the second experiment, I changed the first and third positions, keeping the second position the same which resulted in the first and last lines with different output, and my second line remained the same as the control example. For the third and final experiment, I changed the first and second positions, keeping the third the same. This also resulted in different lines for positions one and two and the same line for the third position.
 
 **What actually happened:**
+
 Experiment A: (0.0,0.2,0.7)
 ![Alt text](<Mission 1A - 0.0,0.2,0.7-1.png>)
 
@@ -52,7 +53,7 @@ Experiment C: (0.3,0.6,0.9)
 ![Alt text](<Mission 1C - 0.3,0.6,0.9.png>)
 
 **My interpretation:**
-[What formatting patterns did you notice? Speaker names? Line breaks? Punctuation? Capitalization?]
+
 Formatting was preserved in each of these experiements. Once you got used to seeing the line breaks (\n) which is often invisible to our eye and everything being on the same line, sometimes picking up in the middle of a word, you could see character quotes. It showed a good snapshot of each position of the text with capitalized names, commas, line breaks (\n), exclamation points, and even semicolons. Speaking parts (i.e. BAPTISTA, GREMIO, etc.) look to have been capitalized and proper names like Marcius were capitalized appropriately.
 
 ### Comprehension Questions
