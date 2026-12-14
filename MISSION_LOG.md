@@ -161,9 +161,11 @@ I expected the 500 step model to perform better than the 20-step model but in di
 **What actually happened:**
 
 20 step model:
+
 ![Alt text](<Mission 3 - 20 steps.png>)
 
 500 step model:
+
 ![Alt text](<Mission 3 - 500 steps.png>)
 
 **My interpretation:**
@@ -183,6 +185,7 @@ Logits are the model's raw scores for each possible next token. A higher score m
 **3. What are the five important actions in the training loop?**
 
 The loop has five important actions:
+
 - Predict
 - Measure loss
 - Clear old gradients
