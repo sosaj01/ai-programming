@@ -1,9 +1,9 @@
 # Reflection — LLM Final Project
 
-**Student Name:** [Your Name]
-**GitHub Username:** [your-username]
-**Repository:** https://github.com/your-username/ai-programming
-**Semester:** [Semester/Year]
+**Student Name:** Jerrica Sosa
+**GitHub Username:** sosaj01
+**Repository:** https://github.com/sosaj01/ai-programming
+**Semester:** Fall 2026
 
 ---
 

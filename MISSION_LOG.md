@@ -28,34 +28,43 @@ For each mission, you must provide:
 
 ### Checkpoint Evidence
 
-[Paste the checkpoint output here, or describe your screenshot]
 for fraction in (0.0, 0.5, 0.9):
 ![Alt text](<Mission 1 - 0.0,0.5,0.9-1.png>)
 
 ### Experiment
 
+![Alt text](<Mission 1 Experiments.png>)
+
 **What I changed:**
-[Describe what you did for the experiment]
+I changed the fractions in the loop that referred to different positions in the text of strings from the Tiny Shakespeare file. The original example was 0.0, showing the very beginning of the text, 0.5 showing the middle, and 0.9 showing the very end. I played around with those numbers, keeping one of the three positional arguments the same to have a basis for comparison in each experiment.
 
 **What I expected:**
-[What did you think would happen?]
+Compared to the control example (0.0, 0.5, 0.9), I made slight variations to the beginning, middle, and end positions to observe small differences. In my first experiment, I kept the first position the same and changed the 2nd and 3rd. In this experiement, I expected the first line to stay the same because the position was unchanged and I expected different lines for the second and third lines because of the changed position. Likewise, for the second experiment, I changed the first and third positions, keeping the second position the same which resulted in the first and last lines with different output, and my second line remained the same as the control example. For the third and final experiment, I changed the first and second positions, keeping the third the same. This also resulted in different lines for positions one and two and the same line for the third position.
 
 **What actually happened:**
-[Paste the three sample outputs and describe what you observed]
+Experiment A: (0.0,0.2,0.7)
+![Alt text](<Mission 1A - 0.0,0.2,0.7-1.png>)
+
+Experiment B: (0.1,0.5,0.8)
+![Alt text](<Mission 1B - 0.1,0.5,0.8.png>)
+
+Experiment C: (0.3,0.6,0.9)
+![Alt text](<Mission 1C - 0.3,0.6,0.9.png>)
 
 **My interpretation:**
 [What formatting patterns did you notice? Speaker names? Line breaks? Punctuation? Capitalization?]
+Formatting was preserved in each of these experiements. Once you got used to seeing the line breaks (\n) which is often invisible to our eye and everything being on the same line, sometimes picking up in the middle of a word, you could see character quotes. It showed a good snapshot of each position of the text with capitalized names, commas, line breaks (\n), exclamation points, and even semicolons. Speaking parts (i.e. BAPTISTA, GREMIO, etc.) look to have been capitalized and proper names like Marcius were capitalized appropriately.
 
 ### Comprehension Questions
 
 **1. What is the model's training objective?**
-[Your answer]
+The model's training objective is to predict the next token, or in this case, characters which make up words, given the previous characters.
 
 **2. Which split changes the weights?**
-[Your answer]
+The training splits change the weights since train_text is used to update the model's weights.
 
 **3. Why keep validation separate?**
-[Your answer]
+Validation is best kept separate to test the overall performance of the model on text it has never seen or practiced on.
 
 ---
 
