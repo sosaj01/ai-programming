@@ -36,10 +36,10 @@ for fraction in (0.0, 0.5, 0.9):
 ![Alt text](<Mission 1 Experiments.png>)
 
 **What I changed:**
-I changed the fractions in the loop that referred to different positions in the text of strings from the Tiny Shakespeare file. The original example was 0.0, showing the very beginning of the text, 0.5 showing the middle, and 0.9 showing the very end. I played around with those numbers, keeping one of the three positional arguments the same to have a basis for comparison in each experiment.
+I changed the fractions in the loop that referred to different positions in the text of strings from the Tiny Shakespeare file. The original example was 0.0, showing the very beginning of the text, 0.5 showing the middle, and 0.9 showing near the end. I played around with those numbers, keeping one of the three positional arguments the same to have a basis for comparison in each experiment.
 
 **What I expected:**
-Compared to the control example (0.0, 0.5, 0.9), I made slight variations to the beginning, middle, and end positions to observe small differences. In my first experiment, I kept the first position the same and changed the 2nd and 3rd. In this experiement, I expected the first line to stay the same because the position was unchanged and I expected different lines for the second and third lines because of the changed position. Likewise, for the second experiment, I changed the first and third positions, keeping the second position the same which resulted in the first and last lines with different output, and my second line remained the same as the control example. For the third and final experiment, I changed the first and second positions, keeping the third the same. This also resulted in different lines for positions one and two and the same line for the third position.
+Compared to the control example (0.0, 0.5, 0.9), I made slight variations to the beginning, middle, and end positions to observe small differences. In my first experiment, I kept the first position the same and changed the 2nd and 3rd. In this experiment, I expected the first line to stay the same because the position was unchanged and I expected different lines for the second and third lines because of the changed position. Likewise, for the second experiment, I changed the first and third positions, keeping the second position the same which resulted in the first and last lines with different output, and my second line remained the same as the control example. For the third and final experiment, I changed the first and second positions, keeping the third the same. This also resulted in different lines for positions one and two and the same line for the third position.
 
 **What actually happened:**
 
@@ -54,7 +54,7 @@ Experiment C: (0.3,0.6,0.9)
 
 **My interpretation:**
 
-Formatting was preserved in each of these experiements. Once you got used to seeing the line breaks (\n) which is often invisible to our eye and everything being on the same line, sometimes picking up in the middle of a word, you could see character quotes. It showed a good snapshot of each position of the text with capitalized names, commas, line breaks (\n), exclamation points, and even semicolons. Speaking parts (i.e. BAPTISTA, GREMIO, etc.) look to have been capitalized and proper names like Marcius were capitalized appropriately.
+Formatting was preserved in each of these experiments. Once you got used to seeing the line breaks (\n) which is often invisible to our eye and everything being on the same line, sometimes picking up in the middle of a word, you could see character quotes. It showed a good snapshot of each position of the text with capitalized names, commas, line breaks (\n), exclamation points, and even semicolons. Speaking parts (BAPTISTA, GREMIO, etc.) look to have been capitalized and proper names like Marcius were capitalized with the first letter appropriately.
 
 ### Comprehension Questions
 
@@ -156,7 +156,7 @@ I performed two separate bigram model trainings and changed only the number of t
 
 **What I expected:**
 
-I expected the 500 step model to perform better than the 20-step model but in different ways. I thought the 20-step model would be flawed and would produce output that was going to be worse than what was actually produced. Conversely, I expected the 500-step model to produce better outputs because it had more training cycles. I did not expect that even though there was noticeable improvement in the model's predictive output, that there would still be much more trianing needed to produce a more realistic response.
+I expected the 500-step model to perform better than the 20-step model, but still produce mostly nonsense, since a bigram model sees only one character at a time. I thought the 20-step model would be flawed and would produce output that was going to be worse than what was actually produced. Conversely, I expected the 500-step model to produce better outputs because it had more training cycles. I did not expect that even though there was noticeable improvement in the model's predictive output, that there would still be much more training needed to produce a more realistic response.
 
 **What actually happened:**
 
@@ -180,7 +180,7 @@ Building a bigram model first allows us to test that everything is working prope
 
 **2. What are logits?**
 
-Logits are the model's raw scores for each possible next token. A higher score means that the model thinks that character is mnore likely to come next. These are turned into probabilities to pick the nexct character.
+Logits are the model's raw scores for each possible next token. A higher score means that the model thinks that character is more likely to come next. These are turned into probabilities to pick the next character.
 
 **3. What are the five important actions in the training loop?**
 
@@ -239,7 +239,7 @@ Without any positional info, the model just sees the same tokens regardless of o
 
 **3. What does the lower-triangular matrix enforce?**
 
-The lower-triangular matrix enforces causality since each position can only see itself and earlier positions but never later ones. Future tokens contain the answers the moel is trying to predict so if the model were to see them, it would be cheating. 
+The lower-triangular matrix enforces causality since each position can only see itself and earlier positions but never later ones. Future tokens contain the answers the model is trying to predict so if the model were to see them, it would be cheating. 
 
 ---
 
@@ -258,7 +258,7 @@ My attention map is lower triangular. Everything above the diagonal is zero, so 
 
 **What I changed:**
 
-I built one attention head and confirmed the shapes: the input was (32, 64, 64) and the head output was (32, 64, 16), so one head outputs head_size and not the full embedding size. The attention map was lower triangular, so each position only used itself and earlier positions. When I removed the causal mask, the upper triangle filled in and positions could attend to future characters. The code still ran with no errors, which shows that code that runs isn't the same as a valid setup, since a model that can see the answers can get a low loss without really learning to predict anything.
+I set the causal mask to all ones (head.causal_mask.fill_(1)), replotted the attention weights for the same batch, and then restored the mask.
 
 **What I expected:**
 
@@ -267,6 +267,8 @@ I expected the code to still run without any errors, but I expected the map to c
 **What actually happened:**
 
 The code ran fine with no errors, and the upper triangle of the map filled in. The weights also spread out more evenly, with a max of about 0.2 instead of the 1.0 I saw in the masked map, since each row's weight was now divided across all 64 positions.
+
+![Alt text](<Mission 5 No Causal mark.png>)
 
 **My interpretation:**
 
@@ -280,7 +282,7 @@ Query is what the current position is looking for. The key is what each position
 
 **2. Why do we scale the dot products by head_size ** -0.5?**
 
-Scaling keeps the scores in a more manageable range so that the attention weights stay smoother and also easier to train. Otherwise, as dot products get bigger, vectors get longer, and make softmax too sharp, putting almost all the weight on one position.  
+Scaling keeps the scores in a more manageable range so that the attention weights stay smoother and also easier to train. Otherwise, as dot products get bigger, vectors get longer, and large scores make softmax too sharp. 
 
 **3. Why must the mask be applied before softmax?**
 
@@ -296,7 +298,9 @@ Setting future scores to negative infinity before softmax makes them exactly zer
 ### Checkpoint Evidence
 
 torch.Size([32, 64, 65])
+
 4.213250160217285
+
 Parameters: 816,705
 
 ### Experiment
@@ -312,7 +316,9 @@ I expected the Transformer blocks to be the part that grows with depth, since ea
 **What actually happened:**
 
 1 layer: 223,041 parameters
+
 2 layers: 420,929 parameters
+
 4 layers: 816,705 parameters
 
 **My interpretation:**
@@ -353,12 +359,20 @@ Residual connections let each layer add a change to what it received instead of 
 
 **Loss values:**
 
+Training loss fell from 4.20 to 1.92 and validation loss from 4.20 to 1.99, both beating the bigram's 2.51. The gap between them stayed small, so there's no sign of overfitting yet.
+
 step 0: train 4.201, val 4.201
+
 step 250: train 2.445, val 2.448
+
 step 500: train 2.310, val 2.333
+
 step 750: train 2.184, val 2.199
+
 step 1000: train 2.072, val 2.107
+
 step 1250: train 1.981, val 2.031
+
 step 1500: train 1.916, val 1.991
 
 **Sample output - Untrained:**
@@ -382,6 +396,8 @@ s
 
 **Sample output - Trained:**
 
+Prompt `LERA:`
+
 LERA:
 Mistloulf a diday the my cone not on thne,
 Be fe thou fear heed lamston, the crake to ou king,
@@ -402,6 +418,9 @@ And faintle that bise? Pettere to o-him:
 And the dide wich is, this nou we hing
 And that night polive wirged her an for thy deing
 Munwaght bary sure wee wilf 
+
+Prompt `ROMEO:`
+
 ROMEO:
 Mistlous shat may the my come not on thnes?
 
