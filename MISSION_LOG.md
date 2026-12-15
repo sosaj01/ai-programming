@@ -295,32 +295,43 @@ Setting future scores to negative infinity before softmax makes them exactly zer
 
 ### Checkpoint Evidence
 
-[Paste the logits shape, loss value, and parameter count here]
+torch.Size([32, 64, 65])
+4.213250160217285
+Parameters: 816,705
 
 ### Experiment
 
 **What I changed:**
-[Describe printing parameter counts for one, two, and four layers]
+
+I built the same Transformer three times with 1, 2, and 4 layers and printed the parameter count for each, without training anything. Everything else stayed the same (n_embd=128, 4 heads, dropout 0.15).
 
 **What I expected:**
-[Which parts did you think would grow with depth?]
+
+I expected the Transformer blocks to be the part that grows with depth, since each layer adds its own attention and feed-forward network. I thought the embeddings and vocabulary head would stay the same size.
 
 **What actually happened:**
-[Paste the parameter counts for each layer count]
+
+1 layer: 223,041 parameters
+2 layers: 420,929 parameters
+4 layers: 816,705 parameters
 
 **My interpretation:**
-[Which parts grow with depth? Which model will train more slowly and why?]
+
+Only the blocks grow with depth. Each layer adds about 198,000 parameters, while the embeddings and vocabulary head stay fixed at about 25,000. The 4-layer model will train slowest, since it has about 3.7x the parameters and every batch has to pass through four blocks in a row, which means more computation and memory per step.
 
 ### Comprehension Questions
 
 **1. Why does one attention head need multiple heads (multi-head attention)?**
-[Your answer]
+
+One head can only learn one way of weighting earlier characters, so it isn't a requirement, but it limits the model. With several heads running side by side, each one can learn a different weighting pattern, and their outputs get combined, so the model collects information several different ways at once.
 
 **2. What is the role of the feed-forward layer compared to attention?**
-[Your answer]
+
+Attention moves information between positions, letting each character gather information from earlier ones. The feed-forward layer then processes the result at each position on its own, so it's like thinking about what was just collected.
 
 **3. What is the purpose of residual connections?**
-[Your answer]
+
+Residual connections let each layer add a change to what it received instead of replacing it. That keeps the original information flowing through the network, which makes deeper models much easier to train.
 
 ---
 
@@ -340,7 +351,127 @@ Setting future scores to negative infinity before softmax makes them exactly zer
 
 ### Checkpoint Evidence
 
-[Paste loss values, sample outputs, and temperature comparisons here]
+**Loss values:**
+
+step 0: train 4.201, val 4.201
+step 250: train 2.445, val 2.448
+step 500: train 2.310, val 2.333
+step 750: train 2.184, val 2.199
+step 1000: train 2.072, val 2.107
+step 1250: train 1.981, val 2.031
+step 1500: train 1.916, val 1.991
+
+**Sample output - Untrained:**
+
+ROMEO:
+vzizlqLlDs
+vtX?Wy:-wPnnyzU
+wsdnw,pC,jFL,qC?niu.pkHKIkeBxaXMEUwo
+lPkstUzcqP.tzjtyk-
+H$;o'G;!xERT3AJGk
+uwjUPDTiEYu
+ne,AiA3!
+HNmInj!ConiaB'nyRL flhnztBxMM
+bHIHk-jnnqJHTH
+IJhwPvnHeXYGykZTEukL!.UDhxVza'noqBsFeERFUdHPRT;tHuEXFEoHN;
+NZhCxlmklP,WDH
+.U,Vn:PmnT 3fk.tt
+';o:wAI
+s
+-qes!jXDs;xc.'y3ISGTTEYde;zNCUx
+
+**Sample output - Trained:**
+
+LERA:
+Mistloulf a diday the my cone not on thne,
+Be fe thou fear heed lamston, the crake to ou king,
+Hese,
+To thou beu
+I come the mence:
+I and yet fleaction whou harge muser denten if to but
+Thy care warnd comentes it thing up of his her;
+Wellubp
+Theng son and mom and weres
+The combster.
+
+COSTERNTENT:
+The pet tho we weas'd of I hon be.
+
+PORICLA:
+And faintle that bise? Pettere to o-him:
+And the dide wich is, this nou we hing
+And that night polive wirged her an for thy deing
+Munwaght bary sure wee wilf 
+ROMEO:
+Mistlous shat may the my come not on thnes?
+
+FRICHARD EL:
+My go lamsto comrd of be that God, not sear,
+For the u
+I come the mence:
+I and yet fleaction whou harge muser denten if to but
+Thy care warnd comentes it thing up of his her;
+Wellubp
+Theng son and mom and weres
+The combster.
+
+COSTERNTENT:
+The pet tho we weas'd of I hon be.
+
+PORICLA:
+And faintle that bise? Pettere to o-him:
+And the dide wich is, this nou we hing
+And that night polive wirged her an for thy deing
+Munwaght bary sure wee wilf 
+
+**Temperature comparisons:**
+
+TEMPERATURE 0.5
+
+ROMEO:
+I sare you her of shall the pace seet cour manne,
+And cantter'd of the sto fill he me the so some,
+The he should seach we liend me in on this the thou
+pearse the caning of the wear and more the he heave the his
+Sares on the the him it be song you it
+The the and to grevent that me to be for fore his and dean
+And my the on he ming withere to morther 
+
+TEMPERATURE 0.9
+
+ROMEO:
+In me my day thee's of shall will arth of of and
+Murther mesto ress frue that him he rest grew refture!
+Hist not be it, that hat heses shat wing carnemmed
+Nock.
+BUMINCE:
+Hen neve it you, I his food a thee.
+
+KING RII:
+But thy, sies Hood, the is noursong the ham day
+Histiper that e, the sear, in my yourst o's the contall whe his pose.
+
+SADY Compperfi
+
+TEMPERATURE 1.3
+
+ROMEO:
+Now you. Whe he ankiour's
+And alreath, as our herr ham che utome,
+Whim lettemisher, binyr but, man
+Of I on d no gow,
+My they yis laketistozeng wild it fir autome!
+Or mughintlb-cold aner, and pame to dawe bethem!
+
+SAWY:
+We thethou crowlys thoursoon:
+Whyst ou shy; I heet. hou purrcer: mye seenwd offor
+I way' sency.
+
+ADBELY, sin:
+And hee.
+
+KING, is my
 
 ### Final Experiment
 
@@ -350,13 +481,56 @@ Setting future scores to negative infinity before softmax makes them exactly zer
 **The three outputs:**
 
 **1. Random Transformer weights:**
-[Paste output]
+
+=== 1. RANDOM TRANSFORMER ===
+ROMEO:
+vzizlqLlDs
+vtX?Wy:-wPnnyzU
+wsdnw,pC,jFL,qC?niu.pkHKIkeBxaXMEUwo
+lPkstUzcqP.tzjtyk-
+H$;o'G;!xERT3AJGk
+uwjUPDTiEYu
+ne,AiA3!
+HNmInj!ConiaB'nyRL flhnztBxMM
+bHIHk-jnnqJHTH
+IJhwPvnHeXYGykZTEukL!.UDhxVza'noqBsFeERFUdHPRT;tHuEXFEoHN;
+NZhCxlmklP,WDH
+.U,Vn:PmnT 3fk.tt
+';o:wAI
+s
+-qes!jXDs;xc.'y3ISGTTEYde;zNCUx
 
 **2. Trained bigram model:**
-[Paste output]
+
+=== 2. TRAINED BIGRAM ===
+ROMEO:
+
+K:
+YOLIf avefowind f my chardal, onoutnqurnd fe t o e tar ENTo lamatoX!qurd ctake thall k!
+gnl he?
+
+T:
+TEDou in
+Lereie t
+
+NUSIOM:
+IAn's, bLUzlercthin ?
+NI hareng n d p,S:PUn if lfe, thothunir his, bd sWen coditRTh huruFONINomy he lloll ut 
+TEren: mnd bes th ang wends
+ThesitobQqucmay IS: whedeals bJ
 
 **3. Trained Transformer:**
-[Paste output]
+
+=== 3. TRAINED TRANSFORMER ===
+ROMEO:
+Mistlous shat may: whonk cone no, on annour mane thou feartheed
+And to cqurtoon be to ou kungnly soid, that it'u
+I come the mence:
+I and yet flence, a whought for neer devern,
+They buth thunge his, but mentes it you ham word;
+Thang mold und
+They homny bef thou grown
+seequer't wouch, by that that whi
 
 **My comparison:**
 [Compare spelling, punctuation, structure, consistency, and repetition across the three stages. What does this three-stage comparison tell the story of?]
