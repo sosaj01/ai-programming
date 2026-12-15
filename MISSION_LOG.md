@@ -342,12 +342,12 @@ Residual connections let each layer add a change to what it received instead of 
 
 ### Final Checkpoint Verification
 
-- [ ] Training and validation losses are finite
-- [ ] Both improve during at least part of training
-- [ ] The model generates without exceeding the context window
-- [ ] Low and high temperatures produce visibly different samples
-- [ ] The checkpoint saves successfully
-- [ ] I can explain why this is a base model, not a chatbot
+- [x] Training and validation losses are finite
+- [x] Both improve during at least part of training
+- [x] The model generates without exceeding the context window
+- [x] Low and high temperatures produce visibly different samples
+- [x] The checkpoint saves successfully
+- [x] I can explain why this is a base model, not a chatbot
 
 ### Checkpoint Evidence
 
@@ -552,12 +552,12 @@ seequer't wouch, by that that whi
 
 Before submitting, confirm:
 
-- [ ] All seven mission sections complete
-- [ ] Every mission has checkpoint evidence
-- [ ] Every mission has a documented experiment with interpretation
-- [ ] Every mission has all three questions answered in my own words
-- [ ] This file is committed and pushed to GitHub
-- [ ] No secrets or tokens appear anywhere in this file
+- [x] All seven mission sections complete
+- [x] Every mission has checkpoint evidence
+- [x] Every mission has a documented experiment with interpretation
+- [x] Every mission has all three questions answered in my own words
+- [x] This file is committed and pushed to GitHub
+- [x] No secrets or tokens appear anywhere in this file
 
 ---
 
