@@ -377,7 +377,7 @@ step 1500: train 1.916, val 1.991
 
 **Sample output - Untrained:**
 
-'''text
+```text
 ROMEO:
 vzizlqLlDs
 vtX?Wy:-wPnnyzU
@@ -394,13 +394,13 @@ NZhCxlmklP,WDH
 ';o:wAI
 s
 -qes!jXDs;xc.'y3ISGTTEYde;zNCUx
-'''
+```
 
 **Sample output - Trained:**
 
 Both samples used seed 42, so the text is similar in both outputs
 
-'''text
+```
 Prompt `LERA:`
 
 LERA:
@@ -423,9 +423,9 @@ And faintle that bise? Pettere to o-him:
 And the dide wich is, this nou we hing
 And that night polive wirged her an for thy deing
 Munwaght bary sure wee wilf 
-'''
+```
 
-'''text
+```
 Prompt `ROMEO:`
 
 ROMEO:
@@ -449,11 +449,11 @@ And faintle that bise? Pettere to o-him:
 And the dide wich is, this nou we hing
 And that night polive wirged her an for thy deing
 Munwaght bary sure wee wilf 
-'''
+```
 
 **Temperature comparisons:**
 
-'''
+```
 TEMPERATURE 0.5
 
 ROMEO:
@@ -464,9 +464,9 @@ pearse the caning of the wear and more the he heave the his
 Sares on the the him it be song you it
 The the and to grevent that me to be for fore his and dean
 And my the on he ming withere to morther 
-'''
+```
 
-'''
+```
 TEMPERATURE 0.9
 
 ROMEO:
@@ -482,9 +482,9 @@ But thy, sies Hood, the is noursong the ham day
 Histiper that e, the sear, in my yourst o's the contall whe his pose.
 
 SADY Compperfi
-'''
+```
 
-'''
+```
 TEMPERATURE 1.3
 
 ROMEO:
@@ -504,7 +504,7 @@ ADBELY, sin:
 And hee.
 
 KING, is my
-'''
+```
 
 ### Final Experiment
 
