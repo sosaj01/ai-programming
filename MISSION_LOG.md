@@ -535,21 +535,21 @@ seequer't wouch, by that that whi
 
 **My comparison:**
 
-The random Transformer produced a jumble of capitals, symbols, and digits (vzizlqLlDs, H$;o'G;!xERT3AJGk) with almost no real spacing or structure. The bigram (final loss 2.51) learned spaces, line breaks, and speaker-style labels in caps with colons (NUSIOM:, TEDou), plus a few small real words like "my", "if", and "his", but its words fall apart and it puts capitals in the middle of words (bLUzlercthin, coditRTh). The trained Transformer was the most consistent: it used mostly lowercase words with capitals at the starts of lines, short verse-like lines, commas and semicolons in believable places, and Shakespeare-style words like "thou", "yet", and "come", though many words are still invented (feartheed, thunge) and it isn't coherent, with a little repetition ("that that"). Overall, the three stages show the project's story: random weights, then a simple memoryless baseline that learned letter patterns, then a model that uses context to produce more consistent structure.
+The random Transformer produced a mix of capital letters, symbols, and digits (vzizlqLlDs, H$;o'G;!xERT3AJGk) with almost no spacing or structure. The bigram (final loss 2.51) learned spaces, line breaks, and speaker style labels in caps with colons (NUSIOM:, TEDou), plus a few small real words like "my", "if", and "his", but its words fall apart and it puts capitals in the middle of words (bLUzlercthin, coditRTh). The trained Transformer was the most consistent because it used mostly lowercase words with capitals at the starts of lines, short lines, commas and semicolons in realistic places, and Shakespeare-style words like "thou", "yet", and "come". However, many words were still invented (feartheed, thunge) and wasn't coherent, with a little repetition. 
 
 ### Comprehension Questions
 
 **1. What three questions must training answer? (What proves training worked?)**
 
-Is training loss falling? Is validation loss also falling? Does the sampled text become more structured? No single answer proves training worked on its own, since a falling training loss could just be overfitting and nice-looking text could be luck.
+Is training loss falling? Is validation loss also falling? Does the sampled text become more structured? No one answer proves training worked on its own, since a falling training loss could just be overfitting and nice-looking text could be random.
 
 **2. What does temperature change, and what does it not change?**
 
-Temperature changes how the model picks the next character: low values make it pick safer, more likely characters, and high values flatten the probabilities so less likely choices appear more often. It doesn't change the learned weights, so the model itself is the same at every temperature.
+Temperature changes how the model picks the next character. Low values make the model pick safer, more likely characters, and high values flatten the probabilities so less likely choices appear more often. It doesn't change the learned weights, so the model is the same at every temperature.
 
 **3. Why is this a base model, not a chatbot?**
 
-A base model only continues text. It predicts the next character from whatever it's given, so it needs a starting piece like ROMEO:\n instead of a question. It was never trained to follow instructions or answer questions, which would take extra steps like instruction tuning.
+A base model only continues text. It predicts the next character from whatever it's given, so it needs a starting piece like ROMEO:\n instead of a question. It was never trained to follow instructions or answer questions, which would take extra steps.
 
 ---
 
