@@ -196,44 +196,57 @@ The loop has five important actions:
 
 ## Mission 04 · Give It a Memory
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 15, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
 
-[Paste the shape output here]
+![Alt text](<Mission 4 Shape Output.png>)
 
 ### Experiment
 
 **What I changed:**
-[Describe replacing the causal matrix with an identity matrix]
+
+I swapped the causal averaging matrix (torch.tril) for an identity matrix (torch.eye). This caused each position to only look at itself instead of earlier characters. I trained both versions for 500 steps with the same seeds, learning rate, and prompt, so the matrix was the only difference.
 
 **What I expected:**
-[What did you think would happen to loss and generation?]
+
+I expected the identity model to have a higher loss than the causal one, probably close to my bigram result from Mission 3, since it only sees the current character. I thought its generated text would look as rough as the bigram output, while the causal model might show slightly better spacing and letter patterns, though still not real sentences.
 
 **What actually happened:**
-[Paste both results—identity vs. causal]
+
+Causal Matrix Output:
+
+![Alt text](<Mission 4 Causal Averaging.png>)
+
+Identity Output:
+
+![Alt text](<Mission 4 Identity Model.png>)
 
 **My interpretation:**
-[Why did the results differ, or not differ? What does this tell you about context?]
+
+In my experiments, the identity model did better (about 2.5 vs. about 3.0 for causal), which surprised me because I expected context to help. I think equal-weight averaging blurs the current character together with every earlier one. Having access to context isn't enough on its own, the model will also need to learn which earlier characters matter.
 
 ### Comprehension Questions
 
 **1. Why is a token ID not enough—why do we need embeddings?**
-[Your answer]
+
+A token ID is a reference to value, it does not tell the model anything about its nature. An embedding is needed because it gives each token a list of adjustable numbers that gets tuned during training. In this way, the model can then learn useful information which it can later use in a meaningful way. 
 
 **2. Why is position information necessary? (Think about "dog bites man" vs. "man bites dog")**
-[Your answer]
+
+Without any positional info, the model just sees the same tokens regardless of order. The breakdown for this mission used the example of "dog bites man" compared to "man bites dog". Although these three-word collections mean very different things, a model with no positional information would be unable to distinguish it. 
 
 **3. What does the lower-triangular matrix enforce?**
-[Your answer]
+
+The lower-triangular matrix enforces causality since each position can only see itself and earlier positions but never later ones. Future tokens contain the answers the moel is trying to predict so if the model were to see them, it would be cheating. 
 
 ---
 
 ## Mission 05 · Teach It What Matters
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 15, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
 
