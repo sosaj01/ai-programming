@@ -515,7 +515,7 @@ I used the same prompt (ROMEO:\n) and the same seed to generate 300 characters f
 **The three outputs:**
 
 **1. Random Transformer weights:**
-
+```
 === 1. RANDOM TRANSFORMER ===
 ROMEO:
 vzizlqLlDs
@@ -533,9 +533,9 @@ NZhCxlmklP,WDH
 ';o:wAI
 s
 -qes!jXDs;xc.'y3ISGTTEYde;zNCUx
-
+```
 **2. Trained bigram model:**
-
+```
 === 2. TRAINED BIGRAM ===
 ROMEO:
 
@@ -552,9 +552,9 @@ IAn's, bLUzlercthin ?
 NI hareng n d p,S:PUn if lfe, thothunir his, bd sWen coditRTh huruFONINomy he lloll ut 
 TEren: mnd bes th ang wends
 ThesitobQqucmay IS: whedeals bJ
-
+```
 **3. Trained Transformer:**
-
+```
 === 3. TRAINED TRANSFORMER ===
 ROMEO:
 Mistlous shat may: whonk cone no, on annour mane thou feartheed
@@ -565,7 +565,7 @@ They buth thunge his, but mentes it you ham word;
 Thang mold und
 They homny bef thou grown
 seequer't wouch, by that that whi
-
+```
 **My comparison:**
 
 The random Transformer produced a mix of capital letters, symbols, and digits (vzizlqLlDs, H$;o'G;!xERT3AJGk) with almost no spacing or structure. The bigram (final loss 2.51) learned spaces, line breaks, and speaker style labels in caps with colons (NUSIOM:, TEDou), plus a few small real words like "my", "if", and "his", but its words fall apart and it puts capitals in the middle of words (bLUzlercthin, coditRTh). The trained Transformer was the most consistent because it used mostly lowercase words with capitals at the starts of lines, short lines, commas and semicolons in realistic places, and Shakespeare-style words like "thou", "yet", and "come". However, many words were still invented (feartheed, thunge) and wasn't coherent, with a little repetition. 
