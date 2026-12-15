@@ -156,7 +156,7 @@ I performed two separate bigram model trainings and changed only the number of t
 
 **What I expected:**
 
-I expected the 500-step model to perform better than the 20-step model, but still produce mostly nonsense, since a bigram model sees only one character at a time. I thought the 20-step model would be flawed and would produce output that was going to be worse than what was actually produced. Conversely, I expected the 500-step model to produce better outputs because it had more training cycles. I did not expect that even though there was noticeable improvement in the model's predictive output, that there would still be much more training needed to produce a more realistic response.
+I expected the 500-step model to do better than the 20-step model because it had more chances to learn and I thought the 20-step model would have a lot more random characters. I expected that the 500-step model would produce better outputs with some nonsense, but I was surprised to see that it was still mostly unintelligible.
 
 **What actually happened:**
 
@@ -282,7 +282,7 @@ Query is what the current position is looking for. The key is what each position
 
 **2. Why do we scale the dot products by head_size ** -0.5?**
 
-Scaling keeps the scores in a more manageable range so that the attention weights stay smoother and also easier to train. Otherwise, as dot products get bigger, vectors get longer, and large scores make softmax too sharp. 
+Dot products get bigger as the vectors get longer, and very large scores make softmax too sharp, so almost all the weight goes to one position. Scaling shrinks the scores back to a manageable size, which keeps the attention weights smoother and easier to train.
 
 **3. Why must the mask be applied before softmax?**
 
@@ -398,7 +398,7 @@ s
 
 **Sample output - Trained:**
 
-Both samples used seed 42, so the text is similar in both outputs
+(Both samples used seed 42, so the text is similar in both outputs)
 
 ```
 Prompt `LERA:`
