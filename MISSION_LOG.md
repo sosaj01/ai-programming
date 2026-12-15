@@ -250,39 +250,48 @@ The lower-triangular matrix enforces causality since each position can only see 
 
 ### Checkpoint Evidence
 
-[Describe your attention map—is it lower triangular? Include screenshot if possible]
+![Alt text](<Mission 5 Lower Triangular.png>)
+
+My attention map is lower triangular. Everything above the diagonal is zero, so each position only attends to itself and earlier positions, never later ones. The brightest cells are in the top-left, since early rows have only a few positions to split their weight across, and the weights get dimmer in later rows as the same total is spread over more positions. Since the head is untrained, the faint streaks don't mean anything yet.
 
 ### Experiment
 
 **What I changed:**
-[Describe removing the causal mask]
+
+I built one attention head and confirmed the shapes: the input was (32, 64, 64) and the head output was (32, 64, 16), so one head outputs head_size and not the full embedding size. The attention map was lower triangular, so each position only used itself and earlier positions. When I removed the causal mask, the upper triangle filled in and positions could attend to future characters. The code still ran with no errors, which shows that code that runs isn't the same as a valid setup, since a model that can see the answers can get a low loss without really learning to predict anything.
 
 **What I expected:**
-[What did you think would happen?]
+
+I expected the code to still run without any errors, but I expected the map to change once I removed the mask. I thought the upper part would fill in, meaning positions could look at later characters.
 
 **What actually happened:**
-[Describe what the code did and what the map showed]
+
+The code ran fine with no errors, and the upper triangle of the map filled in. The weights also spread out more evenly, with a max of about 0.2 instead of the 1.0 I saw in the masked map, since each row's weight was now divided across all 64 positions.
 
 **My interpretation:**
-[Why does a low loss alone not prove that a language-model setup is valid?]
+
+A low loss alone doesn't prove the setup is valid because without the mask, the model can see the answers it's supposed to predict, so it can score well just by copying future characters instead of learning patterns. The code runs and the loss would look great, but the model would be useless for generating text, since at generation time there are no future characters to look at. 
 
 ### Comprehension Questions
 
 **1. What are query, key, and value in one sentence each?**
-[Your answer]
 
-**2. Why do we scale the dot products by head_size ** -0.5?\*\*
-[Your answer]
+Query is what the current position is looking for. The key is what each positions offers to be matched against so queries compare themselves to keys to get relevance scores. Value is the actual information a position passes forward once it's been given weight. 
+
+**2. Why do we scale the dot products by head_size ** -0.5?**
+
+Scaling keeps the scores in a more manageable range so that the attention weights stay smoother and also easier to train. Otherwise, as dot products get bigger, vectors get longer, and make softmax too sharp, putting almost all the weight on one position.  
 
 **3. Why must the mask be applied before softmax?**
-[Your answer]
+
+Setting future scores to negative infinity before softmax makes them exactly zero afterward, and the remaining weights still sum to 1. If you masked after softmax, the future positions would already have taken some of the probability, so the rows wouldn't add up to 1 anymore, and the model would have already used future information in computing the weights.
 
 ---
 
 ## Mission 06 · Assemble the Transformer
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 15, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
 
@@ -317,8 +326,8 @@ The lower-triangular matrix enforces causality since each position can only see 
 
 ## Mission 07 · Bring It to Life
 
-**Date completed:** [Date]
-**Final checkpoint passed:** [Yes / No]
+**Date completed:** December 15, 2026
+**Final checkpoint passed:** Yes
 
 ### Final Checkpoint Verification
 
