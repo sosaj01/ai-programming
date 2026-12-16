@@ -29,11 +29,11 @@ For each mission, you must provide:
 ### Checkpoint Evidence
 
 for fraction in (0.0, 0.5, 0.9):
-![Alt text](<Mission 1 - 0.0,0.5,0.9-1.png>)
+![Positional fractions](<Mission 1 - 0.0,0.5,0.9-1.png>)
 
 ### Experiment
 
-![Alt text](<Mission 1 Experiments.png>)
+![Positional fractions outputs](<Mission 1 Experiments.png>)
 
 **What I changed:**
 I changed the fractions in the loop that referred to different positions in the text of strings from the Tiny Shakespeare file. The original example was 0.0, showing the very beginning of the text, 0.5 showing the middle, and 0.9 showing near the end. I played around with those numbers, keeping one of the three positional arguments the same to have a basis for comparison in each experiment.
@@ -44,13 +44,13 @@ Compared to the control example (0.0, 0.5, 0.9), I made slight variations to the
 **What actually happened:**
 
 Experiment A: (0.0,0.2,0.7)
-![Alt text](<Mission 1A - 0.0,0.2,0.7-1.png>)
+![Experiment A positions](<Mission 1A - 0.0,0.2,0.7-1.png>)
 
 Experiment B: (0.1,0.5,0.8)
-![Alt text](<Mission 1B - 0.1,0.5,0.8.png>)
+![Experiment B positions](<Mission 1B - 0.1,0.5,0.8.png>)
 
 Experiment C: (0.3,0.6,0.9)
-![Alt text](<Mission 1C - 0.3,0.6,0.9.png>)
+![Experiment C positions](<Mission 1C - 0.3,0.6,0.9.png>)
 
 **My interpretation:**
 
@@ -76,17 +76,17 @@ Validation is best kept separate to test the overall performance of the model on
 
 ### Checkpoint Evidence
 
-![Alt text](<Mission 2 Passed.png>)
+![Mission 2 Checkpoint](<Mission 2 Passed.png>)
 
 ### Experiment
 
 **What I changed:**
 
 BLOCK_SIZE = 8
-![Alt text](<Mission 2 - BLOCK_SIZE 8.png>)
+![Block_size change 8](<Mission 2 - BLOCK_SIZE 8.png>)
 
 BLOCK_SIZE = 64
-![Alt text](<Mission 2 - BLOCK_SIZE 64.png>)
+![Block_size change 64](<Mission 2 - BLOCK_SIZE 64.png>)
 
 **What I expected:**
 
@@ -138,15 +138,15 @@ BATCH_SIZE is the number of examples processed together in one batch.
 
 Before training output:
 
-![Alt text](<Mission 3 Before Training.png>)
+![Before Training Output](<Mission 3 Before Training.png>)
 
 After training output:
 
-![Alt text](<Mission 3 After Training.png>)
+![After Training Output](<Mission 3 After Training.png>)
 
 Loss values:
 
-![Alt text](<Mission 3 Loss Values.png>)
+![Loss Values](<Mission 3 Loss Values.png>)
 
 ### Experiment
 
@@ -162,11 +162,11 @@ I expected the 500-step model to do better than the 20-step model because it had
 
 20 step model:
 
-![Alt text](<Mission 3 - 20 steps.png>)
+![20-step model](<Mission 3 - 20 steps.png>)
 
 500 step model:
 
-![Alt text](<Mission 3 - 500 steps.png>)
+![500-step model](<Mission 3 - 500 steps.png>)
 
 **My interpretation:**
 
@@ -201,7 +201,7 @@ The loop has five important actions:
 
 ### Checkpoint Evidence
 
-![Alt text](<Mission 4 Shape Output.png>)
+![Shape output](<Mission 4 Shape Output.png>)
 
 ### Experiment
 
@@ -215,13 +215,13 @@ I expected the identity model to have a higher loss than the causal one, probabl
 
 **What actually happened:**
 
-Causal Matrix Output:
+Causal Matrix Output (causal ~ 3.0):
 
-![Alt text](<Mission 4 Causal Averaging.png>)
+![Causal averaging](<Mission 4 Causal Averaging.png>)
 
-Identity Output:
+Identity Output (identity ~ 2.48 loss):
 
-![Alt text](<Mission 4 Identity Model.png>)
+![Identity model](<Mission 4 Identity Model.png>)
 
 **My interpretation:**
 
@@ -250,7 +250,7 @@ The lower-triangular matrix enforces causality since each position can only see 
 
 ### Checkpoint Evidence
 
-![Alt text](<Mission 5 Lower Triangular.png>)
+![Lower triangular attention map](<Mission 5 Lower Triangular.png>)
 
 My attention map is lower triangular. Everything above the diagonal is zero, so each position only attends to itself and earlier positions, never later ones. The brightest cells are in the top-left, since early rows have only a few positions to split their weight across, and the weights get dimmer in later rows as the same total is spread over more positions. Since the head is untrained, the faint streaks don't mean anything yet.
 
@@ -268,7 +268,7 @@ I expected the code to still run without any errors, but I expected the map to c
 
 The code ran fine with no errors, and the upper triangle of the map filled in. The weights also spread out more evenly, with a max of about 0.2 instead of the 1.0 I saw in the masked map, since each row's weight was now divided across all 64 positions.
 
-![Alt text](<Mission 5 No Causal mark.png>)
+![No causal mark](<Mission 5 No Causal mark.png>)
 
 **My interpretation:**
 
