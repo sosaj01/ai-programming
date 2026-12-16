@@ -1,8 +1,11 @@
 # Reflection — LLM Final Project
 
 **Student Name:** Jerrica Sosa
+
 **GitHub Username:** sosaj01
+
 **Repository:** https://github.com/sosaj01/ai-programming
+
 **Semester:** Fall 2026
 
 ---
@@ -38,7 +41,9 @@ Which parts of the model you just built correspond to which parts of that decisi
 
 ### My Response
 
-[Write your response here]
+In Mission 2, the tokenizer turned characters into number IDs. Gemini did the same with bigger pieces of text. A student's question, the agent instruction that we wrote, and the tool's docstring all become one long list of token IDs. Each ID is just a list of numbers that captures meaning along with a position embedding for word order. For instance, "Library," "open," and "Saturday" end up close to the docstring's words about campus services.
+
+In Missions 5 and 6, we focused on attention. Each token looked back at earlier tokens and decided which mattered most. When Gemini is about to respond, it might focus on "library" in the question and on the details that outline when to use the tool. Next-token prediction decides the most likely next token. Gemini would predict the start of a function call, then resource_name="library", one token at a time and my small LLM generated Shakespeare the same way. The ADK didn't decide anything. It captured the output, ran the Python function, and fed the result back in as new tokens for the final answer.
 
 ---
 
@@ -52,7 +57,9 @@ Give one concrete moment from your missions where you had to apply a concept rat
 
 ### My Response
 
-[Write your response here]
+The same code produced different results because the data was different. Grimm's tales and Tiny Shakespeare have different words and patterns, so the model learned different things in each case. Memorizing a procedure means I can run the cells in order but understanding a principle means I know why the code works, so I can predict what will change when the data does and explain it.
+
+One moment where I had to apply a concept came in Mission 5, with the attention map. The notebook showed a lower-triangular pattern, but I had to explain why it looks that way. Each token may only look at earlier tokens, because the model is predicting the next one and can't be allowed to peek at the answer. Copying code wouldn't have taught me that. Once I understood the reason, I could check my own output and know it was correct instead of just assuming it was.
 
 ---
 
@@ -66,7 +73,9 @@ Did you notice any "erosion" or verbosity in the code you worked with? Where wou
 
 ### My Response
 
-[Write your response here]
+To be honest, SlopCodeBench was not something I saw as explicitly with the small LLM as I did with our Campus Resource project. In our campus project, I saw the difference between code that AI produced and code that could have been better optimized. Although it still accomplished the task, the code that AI produced was  verbose and more longform. Such code can be difficult for future programmers to update or modify as needs change. 
+
+However, going through the code examples that the lerabyte tutorial shared was helpful as a baseline. In other cases, though, where changes needed to be made for the experiements or to satisfy the checkpoints, I used a separate AI platform to create code snippets to test and print different outputs, as the missions dictated. Although artificial intelligence can be helpful, understanding how to write code and how it works is just as important to catch errors that AI can make as it's not infallible. 
 
 ---
 
@@ -80,22 +89,23 @@ What did you learn that you could not have learned from using Gemini's API? Be h
 
 ### My Response
 
-[Write your response here]
+I think that building something small, even if it's not ChatGPT, is incredibly valuable to learn the principles of artificial intelligence, especially as it becomes more prevalent in our lives. Gemini's API was helpful, but it abstracted the process so the building blocks were hidden. The tiny model we built helped me to see every part of the process. Seeing how tokens, embeddings, attention, and  generation all work gave me a new appreciation for AI and how most people take it for granted. Also, because I saw firsthand how my model at first created nonsense, I learned that when it did predict fluent text, it does not necessarily mean understanding. 
 
+I knew that the Campus Resource project data was dependant on the detail and completion of our `campus_resources.json` file that Gemini would access when called. However, our final project really helped me to see how different data like Grimm's fairytales and Shakespeare, can affect the quality and product of an LLM. On a grander scale, it really shows the immense data that it takes to train a GPT or Claude but also the responsibility that's needed to make sure it's factual, diverse, and comprehensive. 
 ---
 
 ## Final Review Checklist
 
 Before submitting, confirm:
 
-- [ ] All four prompts addressed
-- [ ] Total length is 600–1,000 words
-- [ ] Written in complete prose (no bullet points)
-- [ ] References specific moments from my missions
-- [ ] Connects to earlier labs (especially Lab 2 and Lab 4)
-- [ ] Proofread for clarity and correctness
-- [ ] This file is committed and pushed to GitHub
-- [ ] No secrets or tokens appear anywhere in this file
+- [x] All four prompts addressed
+- [x] Total length is 600–1,000 words
+- [x] Written in complete prose (no bullet points)
+- [x] References specific moments from my missions
+- [x] Connects to earlier labs (especially Lab 2 and Lab 4)
+- [x] Proofread for clarity and correctness
+- [x] This file is committed and pushed to GitHub
+- [x] No secrets or tokens appear anywhere in this file
 
 ---
 
