@@ -174,7 +174,7 @@ I expected the 500-step model to do better than the 20-step model because it had
 
 **My interpretation:**
 
-The 20-step model's final loss was about 4.5 and its output looked that way: JFbHnkeafXXea;P'PnZ-gF$'uYGUddXRtRSqTEXSP!:xckJXu!BjZKImJXY-j$S3QKpRpOwisCbcIoITP,Sq-gGRpPsAUttu3WGJcoiy;iqKoTM. The 500-step model's loss fell to about 2.6, and its output show change in specific ways. Lines began with capitalized names to show the speaker followed by a colon and a newline (like ROMEO:), spaces appeared at plausible intervals so the text broke into short word-like chunks, and common letter pairs such as th, ar, and ph also showed up. It still produced mostly non-words, because a bigram model sees only one character at a time, but its spelling patterns, spacing, and punctuation were much closer to real words.
+The 20-step model's final loss was about 4.5 and its output looked that way: JFbHnkeafXXea;P'PnZ-gF$'uYGUddXRtRSqTEXSP!:xckJXu!BjZKImJXY-j$S3QKpRpOwisCbcIoITP,Sq-gGRpPsAUttu3WGJcoiy;iqKoTM. The 500-step model's loss fell to about 2.5, and its output show change in specific ways. Lines began with capitalized names to show the speaker followed by a colon and a newline (like ROMEO:), spaces appeared at plausible intervals so the text broke into short word-like chunks, and common letter pairs such as th, ar, and ph also showed up. It still produced mostly non-words, because a bigram model sees only one character at a time, but its spelling patterns, spacing, and punctuation were much closer to real words.
 
 ### Comprehension Questions
 
