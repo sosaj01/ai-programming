@@ -42,7 +42,7 @@ for fraction in (0.0, 0.5, 0.9):
 I changed the fractions in the loop that referred to different positions in the text of strings from the Tiny Shakespeare file. The original example was 0.0, showing the very beginning of the text, 0.5 showing the middle, and 0.9 showing near the end. I played around with those numbers, keeping one of the three positional arguments the same to have a basis for comparison in each experiment.
 
 **What I expected:**
-Compared to the control example (0.0, 0.5, 0.9), I made slight variations to the beginning, middle, and end positions to observe small differences. In my first experiment, I kept the first position the same and changed the 2nd and 3rd. In this experiment, I expected the first line to stay the same because the position was unchanged and I expected different lines for the second and third lines because of the changed position. Likewise, for the second experiment, I changed the first and third positions, keeping the second position the same which resulted in the first and last lines with different output, and my second line remained the same as the control example. For the third and final experiment, I changed the first and second positions, keeping the third the same. This also resulted in different lines for positions one and two and the same line for the third position.
+Compared to the control example (0.0, 0.5, 0.9), I made slight variations to the beginning, middle, and end positions to observe small differences. In my first experiment, I kept the first position the same and changed the 2nd and 3rd. In this experiment, I expected the first line to stay the same because the position was unchanged and I expected different lines for the second and third lines because of the changed position. Likewise, for the second and third experiments, I expected the fractions I changed to produce different lines while the ones that remained the same should return the same lines as before. 
 
 **What actually happened:**
 
@@ -57,7 +57,7 @@ Experiment C: (0.3,0.6,0.9)
 
 **My interpretation:**
 
-Formatting was preserved in each of these experiments. Once you got used to seeing the line breaks (\n) which is often invisible to our eye and everything being on the same line, sometimes picking up in the middle of a word, you could see character quotes. It showed a good snapshot of each position of the text with capitalized names, commas, line breaks (\n), exclamation points, and even semicolons. Speaking parts (BAPTISTA, GREMIO, etc.) look to have been capitalized and proper names like Marcius were capitalized with the first letter appropriately.
+Formatting was preserved in each of these experiments. Once you got used to seeing the line breaks (\n) which is often invisible to our eye and everything being on the same line, sometimes picking up in the middle of a word, you could see character quotes. It showed a good snapshot of each position of the text with capitalized names, commas, line breaks (\n), exclamation points, and even semicolons. Speaking parts (BAPTISTA, GREMIO, etc.) look to have been fully capitalized and proper names like Marcius were capitalized with the first letter.
 
 ### Comprehension Questions
 
@@ -93,7 +93,7 @@ BLOCK_SIZE = 64
 
 **What I expected:**
 
-I thought that the size of the "window" the model would look at characters with was changing but I wasn't entirely sure what that would look like until I changed the BLOCK_SIZE and decoded the lines.
+I thought that the size of the "window" the model would look at characters with was changing but I wasn't entirely sure what that would look like until I changed the BLOCK_SIZE, decoded the lines, and saw the output (seen below) in each case.
 
 **What actually happened:**
 
@@ -113,7 +113,7 @@ torch.Size([64, 64])
 
 **My interpretation:**
 
-When context length changed, the size of the window of text also changed. With BLOCK_SIZE being a rather small 8, the model could only ever see 8 characters of context and then be expected to predict the next token based on that. With a larger number like 64, this translates to a larger window, as now, 64 characters are used as context to make predictions. Changing this variable does not change the alphabet I set up, that remains the same. Only the length of the context that the model can use changes.
+When context length changed, the size of the window of text also changed. With BLOCK_SIZE being a rather small 8, the model could only ever see 8 characters of context and then be expected to predict the next token based on that. With a larger number like 64, this translated to a larger window, as now, 64 characters were used as context to then make the predictions. Changing this variable does not change the alphabet I set up since that remains the same. Only the length of the context that the model can use changed.
 
 ### Comprehension Questions
 
@@ -127,8 +127,7 @@ This would mean that the tokenizer is not preserving the text so information cou
 
 **3. What does BLOCK_SIZE control, and what does BATCH_SIZE control?**
 
-BLOCK_SIZE is how long the number of tokens in one input sequence is. In other words, it's the amount of text the model sees at one time when predicting the next character.
-BATCH_SIZE is the number of examples processed together in one batch.
+BLOCK_SIZE is how long the number of tokens in one input sequence is. In other words, it's the amount of text the model sees at one time when predicting the next character. BATCH_SIZE is the number of examples processed together in one batch.
 
 ---
 
@@ -173,7 +172,7 @@ I expected the 500-step model to do better than the 20-step model because it had
 
 **My interpretation:**
 
-The 20-step model's final loss was about 4.5 and its output looked that way: JFbHnkeafXXea;P'PnZ-gF$'uYGUddXRtRSqTEXSP!:xckJXu!BjZKImJXY-j$S3QKpRpOwisCbcIoITP,Sq-gGRpPsAUttu3WGJcoiy;iqKoTM. The 500-step model's loss fell to about 2.6, and its output show change in specific ways: lines began with capitalized names in showing the speaker followed by a colon and a newline (like ROMEO:), spaces appeared at plausible intervals so the text broke into short word-like chunks, and common letter pairs such as th, ar, and ph showed up. It still produced mostly non-words, because a bigram model sees only one character at a time, but its spelling patterns, spacing, and punctuation were much closer to real words.
+The 20-step model's final loss was about 4.5 and its output looked that way: JFbHnkeafXXea;P'PnZ-gF$'uYGUddXRtRSqTEXSP!:xckJXu!BjZKImJXY-j$S3QKpRpOwisCbcIoITP,Sq-gGRpPsAUttu3WGJcoiy;iqKoTM. The 500-step model's loss fell to about 2.6, and its output show change in specific ways. Lines began with capitalized names to show the speaker followed by a colon and a newline (like ROMEO:), spaces appeared at plausible intervals so the text broke into short word-like chunks, and common letter pairs such as th, ar, and ph also showed up. It still produced mostly non-words, because a bigram model sees only one character at a time, but its spelling patterns, spacing, and punctuation were much closer to real words.
 
 ### Comprehension Questions
 
@@ -214,7 +213,7 @@ I swapped the causal averaging matrix (torch.tril) for an identity matrix (torch
 
 **What I expected:**
 
-I expected the identity model to have a higher loss than the causal one, probably close to my bigram result from Mission 3, since it only sees the current character. I thought its generated text would look as rough as the bigram output, while the causal model might show slightly better spacing and letter patterns, though still not real sentences.
+I expected the identity model to have a higher loss than the causal one, probably close to my bigram result from Mission 3, since it only sees the current character. I thought its generated text would look as rough as the bigram output, while the causal model might show slightly better spacing and letter patterns, but still not real sentences.
 
 **What actually happened:**
 
@@ -238,7 +237,7 @@ A token ID is a reference to value, it does not tell the model anything about it
 
 **2. Why is position information necessary? (Think about "dog bites man" vs. "man bites dog")**
 
-Without any positional info, the model just sees the same tokens regardless of order. The breakdown for this mission used the example of "dog bites man" compared to "man bites dog". Although these three-word collections mean very different things, a model with no positional information would be unable to distinguish it. 
+Without any positional info, the model just sees the same tokens regardless of order. The breakdown for this mission used the example of "dog bites man" compared to "man bites dog". Although these three-word collections mean very different things, a model with no positional information would be unable to distinguish them. 
 
 **3. What does the lower-triangular matrix enforce?**
 
@@ -289,7 +288,7 @@ Dot products get bigger as the vectors get longer, and very large scores make so
 
 **3. Why must the mask be applied before softmax?**
 
-Setting future scores to negative infinity before softmax makes them exactly zero afterward, and the remaining weights still sum to 1. If you masked after softmax, the future positions would already have taken some of the probability, so the rows wouldn't add up to 1 anymore, and the model would have already used future information in computing the weights.
+The mask goes before softmax because softmax is what turns scores into attention weights, and the mission says negative infinity becomes zero probability after softmax, so future tokens can't contribute. If you mask afterward, softmax has already counted the future tokens when it normalized the scores, and the remaining weights would no longer add up to 1. Without the mask, the model can use future answers during training, so a low loss wouldn't prove the setup is valid.
 
 ---
 
@@ -327,7 +326,7 @@ I expected the Transformer blocks to be the part that grows with depth, since ea
 ```
 **My interpretation:**
 
-Only the blocks grow with depth. Each layer adds about 198,000 parameters, while the embeddings and vocabulary head stay fixed at about 25,000. The 4-layer model will train slowest, since it has about 3.7x the parameters and every batch has to pass through four blocks in a row, which means more computation and memory per step.
+Only the blocks grow with depth. Each layer adds about 198,000 parameters, while the embeddings and vocabulary head stay fixed at about 25,000. The 4-layer model will train slowest, since it has almost four times the parameters and every batch has to pass through four blocks in a row, which means more computation and memory per step.
 
 ### Comprehension Questions
 
@@ -572,13 +571,13 @@ seequer't wouch, by that that whi
 ```
 **My comparison:**
 
-The random Transformer produced a mix of capital letters, symbols, and digits (vzizlqLlDs, H$;o'G;!xERT3AJGk) with almost no spacing or structure. The bigram (final loss 2.51) learned spaces, line breaks, and speaker style labels in caps with colons (NUSIOM:, TEDou), plus a few small real words like "my", "if", and "his", but its words fall apart and it puts capitals in the middle of words (bLUzlercthin, coditRTh). The trained Transformer was the most consistent because it used mostly lowercase words with capitals at the starts of lines, short lines, commas and semicolons in realistic places, and Shakespeare-style words like "thou", "yet", and "come". However, many words were still invented (feartheed, thunge) and wasn't coherent, with a little repetition. 
+The random Transformer produced a mix of capital letters, symbols, and digits (vzizlqLlDs, H$;o'G;!xERT3AJGk) with almost no spacing or structure. The bigram (final loss 2.51) learned spaces, line breaks, and speaker style labels in caps with colons (NUSIOM:, TEDou), plus a few small real words like "my", "if", and "his", but its words fall apart and it puts capitals in the middle of words (bLUzlercthin, coditRTh). The trained Transformer was the most consistent because it used mostly lowercase words with capitals at the starts of lines, short lines, commas and semicolons in realistic places, and Shakespeare-style words like "thou", "yet", and "come". However, many words were still made up (feartheed, thunge) and incoherent, with a little repetition. 
 
 ### Comprehension Questions
 
 **1. What three questions must training answer? (What proves training worked?)**
 
-Is training loss falling? Is validation loss also falling? Does the sampled text become more structured? No one answer proves training worked on its own, since a falling training loss could just be overfitting and nice-looking text could be random.
+Is training loss falling? Is validation loss also falling? Does the sampled text become more structured? No one answer proves training worked on its own, since a falling training loss could just be overfitting and nice looking text could be random.
 
 **2. What does temperature change, and what does it not change?**
 
