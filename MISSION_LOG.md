@@ -573,7 +573,7 @@ seequer't wouch, by that that whi
 ```
 **My comparison:**
 
-The random Transformer produced a mix of capital letters, symbols, and digits (vzizlqLlDs, H$;o'G;!xERT3AJGk) with almost no spacing or structure. The bigram (final loss 2.51) learned spaces, line breaks, and speaker style labels in caps with colons (NUSIOM:, TEDou), plus a few small real words like "my", "if", and "his", but its words fall apart and it puts capitals in the middle of words (bLUzlercthin, coditRTh). The trained Transformer was the most consistent because it used mostly lowercase words with capitals at the starts of lines, short lines, commas and semicolons in realistic places, and Shakespeare-style words like "thou", "yet", and "come". However, many words were still made up (feartheed, thunge) and incoherent, with a little repetition. 
+The random Transformer produced a mix of capital letters, symbols, and digits (vzizlqLlDs, H$;o'G;!xERT3AJGk) with almost no spacing or structure. The bigram (final loss 2.51) learned spaces, line breaks, and speaker style labels in caps with colons (NUSIOM:, TEDou), plus a few small real words like "my", "if", and "his", but its words fall apart and it puts capitals in the middle of words (bLUzlercthin, coditRTh). The trained Transformer was the most consistent because it used mostly lowercase words with capitals at the starts of lines, short lines, commas and semicolons in realistic places, and Shakespeare-style words like "thou", "yet", and "come". However, many words were still made up (feartheed, thunge) and incoherent. 
 
 ### Comprehension Questions
 
