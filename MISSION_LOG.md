@@ -1,8 +1,11 @@
 # Mission Log — LLM Final Project
 
 **Student Name:** Jerrica Sosa
+
 **GitHub Username:** sosaj01
+
 **Repository:** https://github.com/sosaj01/ai-programming
+
 **Semester:** Fall 2026
 
 ---
