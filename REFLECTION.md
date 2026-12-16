@@ -57,9 +57,9 @@ Give one concrete moment from your missions where you had to apply a concept rat
 
 ### My Response
 
-The same code produced different results because the data was different. Grimm's tales and Tiny Shakespeare have different words and patterns, so the model learned different things in each case. Memorizing a procedure means I can run the cells in order but understanding a principle means I know why the code works, so I can predict what will change when the data does and explain it.
+The same code produced different results because the data was different. Grimm's tales and Tiny Shakespeare have different words and patterns, so the model learned different things in each case. Memorizing a procedure means I can run the cells in order but understanding a principle means I know why the code works, so I can predict what will change when the data does and then explain it.
 
-One moment where I had to apply a concept came in Mission 5, with the attention map. The notebook showed a lower-triangular pattern, but I had to explain why it looks that way. Each token may only look at earlier tokens, because the model is predicting the next one and can't be allowed to peek at the answer. Copying code wouldn't have taught me that. Once I understood the reason, I could check my own output and know it was correct instead of just assuming it was.
+One moment where I had to apply a concept came in Mission 5, with the attention map. The notebook showed a lower-triangular pattern, but I had to explain why it looked that way. Each token may only look at earlier tokens, because the model is predicting the next one and can't be allowed to peek at the answer. Copying code wouldn't have taught me that. Once I understood the reason, I could check my own output and know it was correct instead of just assuming it was.
 
 ---
 
@@ -73,9 +73,11 @@ Did you notice any "erosion" or verbosity in the code you worked with? Where wou
 
 ### My Response
 
-To be honest, SlopCodeBench was not something I saw as explicitly with the small LLM as I did with our Campus Resource project. In our campus project, I saw the difference between code that AI produced and code that could have been better optimized. Although it still accomplished the task, the code that AI produced was  verbose and more longform. Such code can be difficult for future programmers to update or modify as needs change. 
+To be honest, SlopCodeBench was not something I saw as explicitly with the small LLM as I did with our Campus Resource project. In our campus project, I saw the difference between code that AI produced and code that could have been better optimized. Although it still accomplished the task, the code that it produced was  verbose and more longform. Such code can be difficult for others to understand or even for future programmers to update or modify as needs change. 
 
-However, going through the code examples that the lerabyte tutorial shared was helpful as a baseline. In other cases, though, where changes needed to be made for the experiements or to satisfy the checkpoints, I used a separate AI platform to create code snippets to test and print different outputs, as the missions dictated. Although artificial intelligence can be helpful, understanding how to write code and how it works is just as important to catch errors that AI can make as it's not infallible. 
+However, going through the code examples that the lerabyte tutorial shared was helpful as a baseline. In other cases, though, where changes needed to be made for the experiements or to satisfy the checkpoints, I used AI to create some of the code snippets to test and print different outputs, as the missions dictated. The code it produced was sufficient and I was actually impressed in this case with what it returned. 
+
+Although artificial intelligence can be helpful in many ways like saving time, understanding how to write code and how it works is just as important so as to catch errors since it's not infallible. 
 
 ---
 
@@ -91,7 +93,8 @@ What did you learn that you could not have learned from using Gemini's API? Be h
 
 I think that building something small, even if it's not ChatGPT, is incredibly valuable to learn the principles of artificial intelligence, especially as it becomes more prevalent in our lives. Gemini's API was helpful, but it abstracted the process so the building blocks were hidden. The tiny model we built helped me to see every part of the process. Seeing how tokens, embeddings, attention, and  generation all work gave me a new appreciation for AI and how most people take it for granted. Also, because I saw firsthand how my model at first created nonsense, I learned that when it did predict fluent text, it does not necessarily mean understanding. 
 
-I knew that the Campus Resource project data was dependant on the detail and completion of our `campus_resources.json` file that Gemini would access when called. However, our final project really helped me to see how different data like Grimm's fairytales and Shakespeare, can affect the quality and product of an LLM. On a grander scale, it really shows the immense data that it takes to train a GPT or Claude but also the responsibility that's needed to make sure it's factual, diverse, and comprehensive. 
+I knew that the Campus Resource project data was dependant on the detail and completion of our `campus_resources.json` file that Gemini would access when called. However, our final project really helped me to see how different data like Grimm's fairytales and Shakespeare, can affect the quality and product of even similar LLMs. On a grander scale, it really shows the immense data that it takes to train a GPT or Claude but also the responsibility that's needed to make sure it's factual, diverse, and comprehensive. 
+
 ---
 
 ## Final Review Checklist
