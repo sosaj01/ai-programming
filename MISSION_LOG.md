@@ -86,9 +86,11 @@ Validation is best kept separate to test the overall performance of the model on
 **What I changed:**
 
 BLOCK_SIZE = 8
+
 ![Block_size change 8](<Mission 2 - BLOCK_SIZE 8.png>)
 
 BLOCK_SIZE = 64
+
 ![Block_size change 64](<Mission 2 - BLOCK_SIZE 64.png>)
 
 **What I expected:**
