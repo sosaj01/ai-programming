@@ -299,12 +299,13 @@ Setting future scores to negative infinity before softmax makes them exactly zer
 **Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-
+```
 torch.Size([32, 64, 65])
 
 4.213250160217285
 
 Parameters: 816,705
+```
 
 ### Experiment
 
@@ -317,13 +318,13 @@ I built the same Transformer three times with 1, 2, and 4 layers and printed the
 I expected the Transformer blocks to be the part that grows with depth, since each layer adds its own attention and feed-forward network. I thought the embeddings and vocabulary head would stay the same size.
 
 **What actually happened:**
-
+```
 1 layer: 223,041 parameters
 
 2 layers: 420,929 parameters
 
 4 layers: 816,705 parameters
-
+```
 **My interpretation:**
 
 Only the blocks grow with depth. Each layer adds about 198,000 parameters, while the embeddings and vocabulary head stay fixed at about 25,000. The 4-layer model will train slowest, since it has about 3.7x the parameters and every batch has to pass through four blocks in a row, which means more computation and memory per step.
@@ -363,7 +364,7 @@ Residual connections let each layer add a change to what it received instead of 
 **Loss values:**
 
 Training loss fell from 4.20 to 1.92 and validation loss from 4.20 to 1.99, both beating the bigram's 2.51. The gap between them stayed small, so there's no sign of overfitting yet.
-
+```
 step 0: train 4.201, val 4.201
 
 step 250: train 2.445, val 2.448
@@ -377,7 +378,7 @@ step 1000: train 2.072, val 2.107
 step 1250: train 1.981, val 2.031
 
 step 1500: train 1.916, val 1.991
-
+```
 **Sample output - Untrained:**
 
 ```text
